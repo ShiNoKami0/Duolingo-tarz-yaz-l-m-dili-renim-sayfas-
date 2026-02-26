@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuest — Kodlamayı Öğren</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-grid"></div>
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ══════════════════════════════
+  WELCOME
+══════════════════════════════ -->
+<div id="welcome" class="screen active">
+  <div class="welcome-inner">
+    <div class="logo-area">
+      <div class="logo-mascot">
+        <div class="mascot-ring"></div>
+        <div class="mascot-bg">🦉</div>
+      </div>
+      <div class="logo-name">CodeQuest</div>
+      <div class="logo-tagline">Kodlamanın En Epik Öğrenme Yolculuğu</div>
+    </div>
+
+    <div class="welcome-heading">Hangi dili fethedeceksin? ⚔️</div>
+    <div class="welcome-sub">Gamification + bilim destekli öğrenme metoduyla kod yaz, seviye atla, dünyayı değiştir.</div>
+
+    <div class="welcome-stats">
+      <div class="w-stat"><div class="w-stat-val" id="ws-xp">0</div><div class="w-stat-lab">Toplam XP</div></div>
+      <div class="w-stat"><div class="w-stat-val" id="ws-streak">0</div><div class="w-stat-lab">Günlük Seri</div></div>
+      <div class="w-stat"><div class="w-stat-val" id="ws-done">0</div><div class="w-stat-lab">Ders Bitti</div></div>
+    </div>
+
+    <!-- Track cards rendered by JS so progress bars work -->
+    <div class="track-grid" id="track-grid-welcome"></div>
+
+    <button class="btn-start" id="btn-start-main" onclick="pickTrack('js')"><span>🚀 JavaScript ile Başla</span></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  MAIN APP
+══════════════════════════════ -->
+<div id="app" class="screen">
+  <!-- topbar -->
+  <div class="topbar">
+    <div class="tb-logo" onclick="goToWelcome()" style="cursor:pointer" title="Ana Menü"><span>🦉</span>CodeQuest</div>
+    <button class="tb-changelang" onclick="goToWelcome()" title="Dil Değiştir">
+      <span id="tb-track-icon">🟨</span> <span id="tb-track-name">JS</span> ▾
+    </button>
+    <div class="tb-stat streak">🔥 <span id="tb-streak">0</span></div>
+    <div class="tb-stat xp">⭐ <span id="tb-xp">0</span></div>
+    <div class="tb-stat gems">💎 <span id="tb-gems">0</span></div>
+    <div class="tb-stat"><div class="hearts-row" id="tb-hearts"></div></div>
+  </div>
+  <!-- level bar -->
+  <div class="level-bar-wrap">
+    <div class="level-info">
+      <div class="level-name" id="lb-name">Seviye 1 — Acemi Kodlayıcı</div>
+      <div class="level-xp-text" id="lb-xp-text">0 / 100 XP</div>
+    </div>
+    <div class="level-bar-bg"><div class="level-bar-fill" id="lb-fill" style="width:0%"></div></div>
+  </div>
+  <!-- nav tabs -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('learn',this)"><span class="tab-icon">🗺️</span>Öğren</button>
+    <button class="nav-tab" onclick="switchTab('stats',this)"><span class="tab-icon">📊</span>İstatistik</button>
+    <button class="nav-tab" onclick="switchTab('leaderboard',this)"><span class="tab-icon">🏆</span>Sıralama</button>
+  </div>
+  <!-- tab: learn -->
+  <div class="tab-content active" id="tab-learn">
+    <div class="learn-tab" id="learn-inner"></div>
+  </div>
+  <!-- tab: stats -->
+  <div class="tab-content" id="tab-stats">
+    <div class="stats-tab" id="stats-inner"></div>
+  </div>
+  <!-- tab: leaderboard -->
+  <div class="tab-content" id="tab-leaderboard">
+    <div class="lb-tab" id="lb-inner"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  EXERCISE
+══════════════════════════════ -->
+<div id="exercise" class="screen">
+  <div class="ex-top">
+    <button class="ex-x" onclick="exitLesson()">✕</button>
+    <div class="ex-prog-wrap">
+      <div class="ex-prog-bg"><div class="ex-prog-fill" id="ex-prog" style="width:0%"></div></div>
+    </div>
+    <div class="combo-badge" id="combo-badge">⚡ <span id="combo-num">0</span>x</div>
+    <div class="ex-hearts" id="ex-hearts"></div>
+  </div>
+  <div class="ex-area" id="ex-area"></div>
+  <div class="fb-bar" id="fb-bar">
+    <div class="fb-left">
+      <div class="fb-emoji" id="fb-emoji"></div>
+      <div class="fb-text">
+        <div class="fb-title" id="fb-title"></div>
+        <div class="fb-detail" id="fb-detail"></div>
+      </div>
+    </div>
+    <button class="btn-check off" id="btn-check" onclick="onCheck()">Kontrol Et</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  VICTORY
+══════════════════════════════ -->
+<div id="victory" class="screen">
+  <div class="result-inner">
+    <div class="result-big-icon">🎉</div>
+    <div class="result-title">Mükemmel! 🏆</div>
+    <div class="result-sub" id="vic-sub">Dersi tamamladın!</div>
+    <div class="perfect-badge" id="perfect-badge" style="display:none">✨ MÜKEMMEL PUAN! +50 Bonus XP</div>
+    <div class="victory-xp-bar" id="vic-xp-bar">
+      <div class="vxp-row"><span class="vxp-label">Seviye İlerlemesi</span><span class="vxp-gain" id="vic-xp-gain">+0 XP</span></div>
+      <div class="vxp-bar"><div class="vxp-fill" id="vic-xp-fill" style="width:0%"></div></div>
+    </div>
+    <div class="result-stats">
+      <div class="rs-card xp-card"><div class="rs-val" id="vic-xp">+0</div><div class="rs-lab">XP</div></div>
+      <div class="rs-card acc-card"><div class="rs-val" id="vic-acc">0%</div><div class="rs-lab">Doğruluk</div></div>
+      <div class="rs-card combo-card"><div class="rs-val" id="vic-combo">0x</div><div class="rs-lab">Combo</div></div>
+      <div class="rs-card time-card"><div class="rs-val" id="vic-time">0s</div><div class="rs-lab">Süre</div></div>
+    </div>
+    <button class="btn-continue green" onclick="backToMap()">Devam Et →</button>
+    <button class="btn-outline" onclick="replayLesson()">Tekrar Oyna 🔁</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  FAIL
+══════════════════════════════ -->
+<div id="fail" class="screen">
+  <div class="result-inner">
+    <div class="result-big-icon">💔</div>
+    <div class="result-title">Canların Bitti!</div>
+    <div class="result-sub">Ama pes etme! Her hata bir öğrenme fırsatıdır.</div>
+    <div class="result-stats">
+      <div class="rs-card"><div class="rs-val" id="fail-ans">0/0</div><div class="rs-lab">Doğru</div></div>
+      <div class="rs-card time-card"><div class="rs-val" id="fail-time">0s</div><div class="rs-lab">Süre</div></div>
+    </div>
+    <button class="btn-continue red" onclick="replayLesson()">Tekrar Dene 💪</button>
+    <button class="btn-outline" onclick="backToMap()">Haritaya Dön</button>
+  </div>
+</div>
+
+<!-- LEVEL UP MODAL PLACEHOLDER -->
+<div id="modal-container"></div>
+<script src="script.js"></script>
+</body>
+</html>
